@@ -115,11 +115,29 @@ footer{background:#2b0a10;color:#cdb8b0;text-align:center;padding:30px 20px;font
  footer{padding-bottom:90px}
 }
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1688911215961702');
+fbq('track', 'PageView');
+fbq('track', 'ViewContent', {content_name:'Natal a Mesa - 100 receitas', value:19.90, currency:'BRL'});
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1688911215961702&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 
-<!-- TROQUE O LINK ABAIXO PELO LINK DE CHECKOUT DA HOTMART/KIWIFY (aparece em todos os botões) -->
-<script>const CHECKOUT='https://SEU-LINK-DE-CHECKOUT-AQUI';</script>
+<!-- Link de checkout da Cakto (aplicado em todos os botões de compra) -->
+<script>const CHECKOUT='https://pay.cakto.com.br/79p3q7w_1372110';</script>
 
 <header class="hero">
  <div class="wrap">
@@ -225,7 +243,7 @@ footer{background:#2b0a10;color:#cdb8b0;text-align:center;padding:30px 20px;font
    </ul>
    <div class="preco">
     <div class="de">de R$ 47,00</div>
-    <div class="por">R$ 27,00</div>
+    <div class="por">R$ 19,90</div>
     <div class="parc">ou em até 3x no cartão · Pix · boleto</div>
    </div>
    <a class="btn cta" href="#">QUERO MEU E-BOOK AGORA<small>pagamento 100% seguro</small></a>
@@ -257,7 +275,7 @@ footer{background:#2b0a10;color:#cdb8b0;text-align:center;padding:30px 20px;font
  <div class="wrap">
   <h2 style="color:var(--vinho);font-size:2rem">Este Natal, a ceia vai ser a parte fácil.</h2>
   <p style="color:#5c4b45;margin-bottom:26px">100 receitas, cardápios prontos e o cronograma. Tudo por menos que o preço de uma sobremesa.</p>
-  <a class="btn cta" href="#">QUERO MEU E-BOOK POR R$ 27<small>acesso imediato</small></a>
+  <a class="btn cta" href="#">QUERO MEU E-BOOK POR R$ 19,90<small>acesso imediato</small></a>
  </div>
 </section>
 
@@ -266,10 +284,11 @@ footer{background:#2b0a10;color:#cdb8b0;text-align:center;padding:30px 20px;font
  <p>Este produto é um e-book digital (PDF). Os resultados das receitas podem variar conforme ingredientes, forno e equipamentos utilizados.</p>
 </footer>
 
-<div class="fixo"><a class="btn cta" href="#">QUERO MEU E-BOOK · R$ 27</a></div>
+<div class="fixo"><a class="btn cta" href="#">QUERO MEU E-BOOK · R$ 19,90</a></div>
 
 <script>
 document.querySelectorAll('a.cta').forEach(a=>{ if(!a.getAttribute('href').startsWith('#oferta')) a.href=CHECKOUT; });
+document.querySelectorAll('a.cta').forEach(a=>a.addEventListener('click',()=>{ if(a.href.indexOf('#oferta')<0 && window.fbq) fbq('track','InitiateCheckout',{value:19.90,currency:'BRL'}); }));
 </script>
 </body>
 </html>
